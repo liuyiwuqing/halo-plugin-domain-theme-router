@@ -25,7 +25,7 @@
 - 绑定保存在插件设置 `routes` 分组（`DomainThemeRouteSettings.bindings`）。写入路径由 `DomainThemeRouteServiceImpl.saveRoutes` 完成：读取插件 ConfigMap（`pluginContext.getConfigMapName()`），只替换 `routes` 键，保留其它设置分组；ConfigMap 不存在时创建。
 - 同一域名在 `bindings` 中只允许出现一条（包含停用项），匹配时取启用项；更新允许把域名改到新值（相当于改绑）。
 - 未校验 `themeName`/`menuName` 是否真实存在：主题不存在时线上会回退激活主题，菜单不存在时回退主题原生主菜单（与现有过滤器行为一致），避免在 MCP 侧引入与运行期不一致的额外约束。
-- 错误映射沿用 `McpToolSupport`：`ResponseStatusException` 按状态码映射（400→`INVALID_ARGUMENT`、404→`NOT_FOUND`、409→`CONFLICT`），超时→`TOOL_TIMEOUT`，其他→`INTERNAL`（不泄漏异常正文）。
+- 错误映射沿用 `McpToolSupport`：`ResponseStatusException` 按状态码映射（400→`INVALID_ARGUMENT`、404→`NOT_FOUND`、409→`CONFLICT`、403→`FORBIDDEN`），超时→`TOOL_TIMEOUT`，其他→`INTERNAL`（不泄漏异常正文）。
 - 权限由 MCP Server 统一控制，插件内使用 `Mono.just(true)` 占位。
 
 ## 验证
